@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cục Bột Biết Suy Tư ʕ•ᴥ•ʔ — Cozy Scrapbook Bot Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Mali (viết tay bo tròn) & Courier Prime (máy chữ retro) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cute: ['"Mali"', 'cursive', 'sans-serif'],
+            monoRetro: ['"Courier Prime"', 'monospace'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            warmBg: '#F9ECE2',
+            ginghamPink: '#FCE4EC',
+            ginghamStripe: '#F8D0DC',
+            cocoa: '#5D4037',
+            cocoaLight: '#8D6E63',
+            honey: '#F6C85F',
+            honeyDark: '#D99B26',
+            berry: '#E57373',
+            berrySoft: '#FFCDD2',
+            laceBorder: '#EAD7C5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Nền chấm bi màu kem ấm áp */
+    body {
+      background-color: #F7E8DC;
+      background-image:
+        radial-gradient(#FFFDF9 3px, transparent 3px),
+        radial-gradient(#F2D6C2 2.5px, transparent 2.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: #5D4037;
+      font-family: 'Mali', cursive, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Nền kẻ caro hồng phấn cho cột Sidebar */
+    .bg-gingham {
+      background-color: #FFF4F7;
+      background-image:
+        linear-gradient(90deg, rgba(244, 182, 198, 0.28) 50%, transparent 50%),
+        linear-gradient(rgba(244, 182, 198, 0.28) 50%, transparent 50%);
+      background-size: 26px 26px;
+    }
+
+    /* Khung viền ren lượn sóng (Scalloped Lace Border) */
+    .lace-frame {
+      position: relative;
+      background: #FFFDF8;
+      border-radius: 28px;
+      box-shadow:
+        0 0 0 6px #FFFDF8,
+        0 0 0 9px #E8D3C0,
+        0 14px 35px rgba(93, 64, 55, 0.14);
+    }
+    .lace-frame::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 38px;
+      background-image: radial-gradient(circle, #FFFDF8 62%, transparent 65%);
+      background-size: 22px 22px;
+      background-repeat: round;
+      z-index: -1;
+      filter: drop-shadow(0 3px 5px rgba(139, 102, 78, 0.18));
+      pointer-events: none;
+    }
+
+    /* Thẻ Bot viền ren mini */
+    .mini-lace-card {
+      background: #FFFDF9;
+      border: 2px dashed #E5C8B3;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(93, 64, 55, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mini-lace-card:hover {
+      transform: translateY(-4px) rotate(0.5deg);
+      box-shadow: 0 8px 18px rgba(93, 64, 55, 0.12);
+    }
+
+    /* Băng dính Washi Tape */
+    .washi-tape {
+      background: rgba(252, 228, 214, 0.88);
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.45),
+        rgba(255, 255, 255, 0.45) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      border-left: 1px dashed rgba(180, 140, 110, 0.35);
+      border-right: 1px dashed rgba(180, 140, 110, 0.35);
+      box-shadow: 0 2px 4px rgba(93, 64, 55, 0.08);
+    }
+    .washi-pink {
+      background: rgba(248, 187, 208, 0.85);
+      background-image: radial-gradient(#FFF 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
+    }
+
+    /* Giấy kẻ ngang sổ tay Updates */
+    .lined-paper {
+      background-color: #FFFDF7;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 25px,
+        #EADBD0 26px
+      );
+      line-height: 26px;
+    }
+
+    /* Chuyển động của các bé gấu & sticker */
+    @keyframes bearWave {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      50% { transform: rotate(7deg) translateY(-3px); }
+    }
+    @keyframes bearBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      40% { transform: translateY(-7px) scale(0.97, 1.04); }
+      70% { transform: translateY(0) scale(1.03, 0.96); }
+    }
+    @keyframes bearPeek {
+      0%, 100% { transform: translateY(2px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes floatZzz {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+      40% { opacity: 1; }
+      100% { opacity: 0; transform: translate(8px, -16px) scale(1.1); }
+    }
+    @keyframes floatNote {
+      0% { opacity: 0; transform: translateY(4px) rotate(-10deg) scale(0.8); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-22px) rotate(14deg) scale(1.15); }
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .anim-wave { animation: bearWave 2.4s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-bounce { animation: bearBounce 2s ease-in-out infinite; }
+    .anim-peek { animation: bearPeek 2.8s ease-in-out infinite; }
+    .anim-zzz-1 { animation: floatZzz 2.6s ease-out infinite; }
+    .anim-zzz-2 { animation: floatZzz 2.6s ease-out 1.2s infinite; }
+
+    .vinyl-spinning {
+      animation: spinVinyl 4.5s linear infinite;
+    }
+    .vinyl-paused {
+      animation: spinVinyl 4.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .tonearm {
+      transform-origin: 82% 18%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotate(-28deg);
+    }
+    .tonearm.playing {
+      transform: rotate(4deg);
+    }
+
+    .note-1 { animation: floatNote 2.2s ease-out infinite; }
+    .note-2 { animation: floatNote 2.5s ease-out 0.8s infinite; }
+    .note-3 { animation: floatNote 2.1s ease-out 1.5s infinite; }
+
+    .marquee-text {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marqueeScroll 11s linear infinite;
+    }
+
+    /* Thanh cuộn mảnh dễ thương */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF0E6; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #DFC3AE; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C8A58C; }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 md:py-10 relative selection:bg-pink-200 selection:text-cocoa">
+
+  <!-- Các Sticker nền rải rác ngoài viền (ẩn bớt trên màn siêu nhỏ để đỡ chật) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <!-- Bánh quy góc trên trái -->
+    <svg class="hidden sm:block absolute top-6 left-6 w-12 h-12 opacity-85 anim-wave" viewBox="0 0 64 64">
+      <rect x="10" y="10" width="44" height="44" rx="8" fill="#E6B980" stroke="#7A5230" stroke-width="3" stroke-dasharray="5 3"/>
+      <circle cx="24" cy="24" r="2.2" fill="#7A5230"/><circle cx="40" cy="24" r="2.2" fill="#7A5230"/>
+      <circle cx="24" cy="40" r="2.2" fill="#7A5230"/><circle cx="40" cy="40" r="2.2" fill="#7A5230"/>
+      <circle cx="32" cy="32" r="2.2" fill="#7A5230"/>
+    </svg>
+    <!-- Ngôi sao & bánh quy góc trên phải -->
+    <svg class="hidden sm:block absolute top-8 right-8 w-12 h-12 opacity-85 anim-bounce" viewBox="0 0 64 64">
+      <polygon points="32,6 39,23 58,25 44,37 48,56 32,46 16,56 20,37 6,25 25,23" fill="#FDE293" stroke="#8D6E63" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="28" cy="31" r="1.8" fill="#5D4037"/><circle cx="36" cy="31" r="1.8" fill="#5D4037"/>
+      <path d="M30 35 Q32 37 34 35" stroke="#5D4037" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </svg>
+    <!-- Bé gấu vẫy tay bên rìa trái -->
+    <svg class="hidden lg:block absolute top-1/2 left-4 w-16 h-16 anim-wave" viewBox="0 0 80 80">
+      <circle cx="24" cy="22" r="9" fill="#D2A679" stroke="#5D4037" stroke-width="2.5"/>
+      <circle cx="56" cy="22" r="9" fill="#D2A679" stroke="#5D4037" stroke-width="2.5"/>
+      <circle cx="40" cy="38" r="21" fill="#DFB78C" stroke="#5D4037" stroke-width="2.5"/>
+      <ellipse cx="40" cy="43" rx="8" ry="6" fill="#FFF7EB"/>
+      <circle cx="40" cy="40.5" r="2.2" fill="#5D4037"/>
+      <circle cx="32" cy="35" r="2.2" fill="#5D4037"/><circle cx="48" cy="35" r="2.2" fill="#5D4037"/>
+      <circle cx="27" cy="41" r="3" fill="#F4A4A4" opacity="0.7"/><circle cx="53" cy="41" r="3" fill="#F4A4A4" opacity="0.7"/>
+      <path d="M18 52 Q10 42 16 36" stroke="#5D4037" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M18 52 Q10 42 16 36" stroke="#DFB78C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </svg>
+    <!-- Bé gấu lấp ló bên rìa phải -->
+    <svg class="hidden lg:block absolute bottom-24 right-5 w-16 h-16 anim-bounce" viewBox="0 0 80 80">
+      <circle cx="25" cy="22" r="9" fill="#C69568" stroke="#5D4037" stroke-width="2.5"/>
+      <circle cx="55" cy="22" r="9" fill="#C69568" stroke="#5D4037" stroke-width="2.5"/>
+      <circle cx="40" cy="38" r="21" fill="#D7AA7E" stroke="#5D4037" stroke-width="2.5"/>
+      <ellipse cx="40" cy="43" rx="8" ry="6" fill="#FFF7EB"/>
+      <circle cx="40" cy="40.5" r="2.2" fill="#5D4037"/>
+      <circle cx="32" cy="35" r="2.2" fill="#5D4037"/><circle cx="48" cy="35" r="2.2" fill="#5D4037"/>
+      <path d="M36 45 Q40 48 44 45" stroke="#5D4037" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- KHUNG CHÍNH CỦA TRANG WEB (LACE FRAME) -->
+  <div class="relative z-10 max-w-5xl mx-auto mt-10 mb-8">
+
+    <!-- 2 Bé gấu lấp ló trên mép khung ren -->
+    <div class="flex justify-between items-end px-8 sm:px-16 -mb-3 relative z-20 pointer-events-none">
+      <!-- Gấu trái lấp ló -->
+      <svg class="w-14 h-12 anim-peek" viewBox="0 0 80 65">
+        <circle cx="22" cy="20" r="9" fill="#D5A77A" stroke="#5D4037" stroke-width="2.5"/>
+        <circle cx="58" cy="20" r="9" fill="#D5A77A" stroke="#5D4037" stroke-width="2.5"/>
+        <path d="M18 55 C18 24, 62 24, 62 55 Z" fill="#E3BA8F" stroke="#5D4037" stroke-width="2.5"/>
+        <ellipse cx="40" cy="42" rx="8" ry="6" fill="#FFF8EE"/>
+        <circle cx="40" cy="39.5" r="2.2" fill="#5D4037"/>
+        <circle cx="31" cy="34" r="2.2" fill="#5D4037"/><circle cx="49" cy="34" r="2.2" fill="#5D4037"/>
+        <circle cx="25" cy="40" r="3" fill="#F4A4A4" opacity="0.75"/><circle cx="55" cy="40" r="3" fill="#F4A4A4" opacity="0.75"/>
+      </svg>
+
+      <!-- Bong bóng tiêu đề chính giữa trên đỉnh khung -->
+      <div class="bg-cream border-2 border-[#D9BFA9] rounded-full px-5 sm:px-8 py-2.5 shadow-md text-center transform -translate-y-2 pointer-events-auto">
+        <p class="text-[11px] sm:text-xs text-cocoaLight tracking-wider font-medium editable-field" data-key="siteSubtitle" id="siteSubtitle">góc nhỏ của</p>
+        <h1 class="text-lg sm:text-2xl font-bold text-cocoa tracking-wide flex items-center justify-center gap-1.5">
+          <span class="editable-field" data-key="siteTitle" id="siteTitle">Cục Bột Biết Suy Tư</span>
+          <span class="text-base sm:text-lg text-cocoaLight font-normal">ʕ•ᴥ•ʔ</span>
+        </h1>
+      </div>
+
+      <!-- Gấu phải lấp ló -->
+      <svg class="w-14 h-12 anim-peek" style="animation-delay: 0.9s" viewBox="0 0 80 65">
+        <circle cx="22" cy="20" r="9" fill="#C9976B" stroke="#5D4037" stroke-width="2.5"/>
+        <circle cx="58" cy="20" r="9" fill="#C9976B" stroke="#5D4037" stroke-width="2.5"/>
+        <path d="M18 55 C18 24, 62 24, 62 55 Z" fill="#D8AB7E" stroke="#5D4037" stroke-width="2.5"/>
+        <ellipse cx="40" cy="42" rx="8" ry="6" fill="#FFF8EE"/>
+        <circle cx="40" cy="39.5" r="2.2" fill="#5D4037"/>
+        <circle cx="31" cy="34" r="2.2" fill="#5D4037"/><circle cx="49" cy="34" r="2.2" fill="#5D4037"/>
+        <circle cx="25" cy="40" r="3" fill="#F4A4A4" opacity="0.75"/><circle cx="55" cy="40" r="3" fill="#F4A4A4" opacity="0.75"/>
+      </svg>
+    </div>
+
+    <!-- Hộp nội dung chính có viền ren -->
+    <div class="lace-frame p-4 sm:p-6 md:p-7">
+
+      <!-- Nơ hồng trang trí 4 góc bên trong khung -->
+      <div class="hidden sm:block absolute top-3 left-3 text-pink-300 text-xl select-none">🎀</div>
+      <div class="hidden sm:block absolute top-3 right-3 text-pink-300 text-xl select-none">🎀</div>
+
+      <!-- BỐ CỤC 2 CỘT: SIDEBAR TRÁI + NỘI DUNG PHẢI -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+        <!-- ================= CỘT TRÁI (SIDEBAR GINGHAM + ĐĨA NHẠC + MENU) ================= -->
+        <aside class="md:col-span-4 bg-gingham border-2 border-[#F1D5DC] rounded-2xl p-4 sm:p-5 flex flex-col items-center relative shadow-inner">
+
+          <!-- 1. Khung ảnh Polaroid Host dán băng dính -->
+          <div class="relative mt-2 mb-5 group">
+            <!-- Băng dính Washi trên đỉnh -->
+            <div class="washi-tape w-20 h-5 mx-auto -mb-2.5 relative z-10 transform -rotate-2 rounded-sm"></div>
+            <div class="bg-white p-2.5 pb-3 rounded-xl border-2 border-[#E7D4C5] shadow-sm text-center w-44 relative">
+              <div class="w-full h-36 rounded-lg bg-[#FDF3E7] overflow-hidden flex items-center justify-center border border-[#F0E1D3] relative">
+                <img id="hostAvatarImg" src="" alt="Teddy Host" class="w-full h-full object-cover hidden" />
+                <!-- Avatar gấu đội quả dâu vẽ tay mặc định -->
+                <svg id="hostDefaultSvg" class="w-32 h-32 anim-bounce" viewBox="0 0 120 120">
+                  <!-- Tai gấu -->
+                  <circle cx="34" cy="42" r="13" fill="#D5A679" stroke="#5D4037" stroke-width="3"/>
+                  <circle cx="34" cy="42" r="7" fill="#F3D1B0"/>
+                  <circle cx="86" cy="42" r="13" fill="#D5A679" stroke="#5D4037" stroke-width="3"/>
+                  <circle cx="86" cy="42" r="7" fill="#F3D1B0"/>
+                  <!-- Đầu gấu -->
+                  <ellipse cx="60" cy="68" rx="34" ry="30" fill="#E3B88C" stroke="#5D4037" stroke-width="3"/>
+                  <!-- Quả dâu nhỏ trên đỉnh đầu -->
+                  <path d="M51 35 C51 24, 69 24, 69 35 C69 43, 60 48, 60 48 C60 48, 51 43, 51 35 Z" fill="#FF7B89" stroke="#5D4037" stroke-width="2.2"/>
+                  <path d="M53 28 L60 31 L67 28 L63 24 L57 24 Z" fill="#81C784" stroke="#5D4037" stroke-width="1.8"/>
+                  <circle cx="57" cy="34" r="1" fill="#FFF"/><circle cx="63" cy="34" r="1" fill="#FFF"/><circle cx="60" cy="39" r="1" fill="#FFF"/>
+                  <!-- Mắt & Mõm -->
+                  <circle cx="47" cy="64" r="3.2" fill="#5D4037"/>
+                  <circle cx="73" cy="64" r="3.2" fill="#5D4037"/>
+                  <ellipse cx="60" cy="73" rx="12" ry="9.5" fill="#FFF8EE"/>
+                  <ellipse cx="60" cy="69.5" rx="3.8" ry="2.6" fill="#5D4037"/>
+                  <path d="M55 75 Q60 79 65 75" stroke="#5D4037" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <!-- Má hồng -->
+                  <ellipse cx="40" cy="72" rx="5" ry="3.2" fill="#F4979C" opacity="0.75"/>
+                  <ellipse cx="80" cy="72" rx="5" ry="3.2" fill="#F4979C" opacity="0.75"/>
+                </svg>
+                <!-- Nút đổi ảnh Host nhanh khi ở Admin Mode -->
+                <label title="Đổi ảnh Cục Bột Biết Suy Tư" class="admin-only hidden absolute bottom-1.5 right-1.5 bg-white/95 hover:bg-amber-100 border border-[#5D4037] rounded-full px-2 py-0.5 text-[10px] font-bold text-cocoa cursor-pointer shadow">
+                  📷 Đổi ảnh
+                  <input type="file" accept="image/*" onchange="handleHostAvatarUpload(event)" class="hidden" />
+                </label>
+              </div>
+              <p id="hostNameDisplay" class="mt-2 text-sm font-bold text-cocoa tracking-wide editable-field" data-key="hostName">Cục Bột Biết Suy Tư</p>
+            </div>
+          </div>
+
+          <!-- 2. TRÌNH PHÁT NHẠC HŨ MẬT ONG & ĐĨA THAN XOAY CUTE -->
+          <div class="w-full max-w-[260px] bg-gradient-to-b from-[#FFF3C4] to-[#FDE293] border-2 border-[#C89646] rounded-3xl p-3.5 shadow-md relative mb-5">
+            <!-- Nắp hũ mật ong phía trên -->
+            <div class="w-28 h-3.5 bg-[#F6C453] border-2 border-[#C89646] rounded-full mx-auto -mt-5 mb-2 shadow-sm relative">
+              <!-- Bé gấu tí hon lấp ló cạnh nắp hũ -->
+              <svg class="w-9 h-8 absolute -right-4 -top-4 anim-peek" viewBox="0 0 60 50">
+                <circle cx="16" cy="16" r="7" fill="#D5A679" stroke="#5D4037" stroke-width="2.2"/>
+                <circle cx="44" cy="16" r="7" fill="#D5A679" stroke="#5D4037" stroke-width="2.2"/>
+                <circle cx="30" cy="28" r="16" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+                <circle cx="24" cy="25" r="2" fill="#5D4037"/><circle cx="36" cy="25" r="2" fill="#5D4037"/>
+                <ellipse cx="30" cy="31" rx="6" ry="4.5" fill="#FFF8EE"/>
+                <circle cx="30" cy="29.5" r="1.8" fill="#5D4037"/>
+              </svg>
+            </div>
+
+            <!-- Nốt nhạc bay lên khi đang phát -->
+            <div id="floatingNotes" class="hidden pointer-events-none">
+              <span class="note-1 absolute top-5 left-3 text-cocoa font-bold text-sm">♪</span>
+              <span class="note-2 absolute top-7 right-3 text-berry font-bold text-base">♫</span>
+              <span class="note-3 absolute top-14 left-2 text-amber-700 font-bold text-xs">♩</span>
+            </div>
+
+            <!-- Khu vực đĩa than xoay + Cần kim gạt -->
+            <div class="relative flex items-center justify-center my-1">
+              <!-- Đĩa than tròn -->
+              <div id="vinylDisc" class="vinyl-paused w-28 h-28 rounded-full bg-gradient-to-tr from-[#2B211E] via-[#4A3B36] to-[#2B211E] border-4 border-[#5D4037] shadow-inner flex items-center justify-center relative">
+                <!-- Vân rãnh đĩa than -->
+                <div class="w-22 h-22 rounded-full border border-white/15 flex items-center justify-center">
+                  <div class="w-16 h-16 rounded-full border border-white/15 flex items-center justify-center">
+                    <!-- Nhãn dán mặt gấu ở tâm đĩa -->
+                    <div class="w-11 h-11 rounded-full bg-[#FFE8B3] border-2 border-[#D99B26] flex items-center justify-center">
+                      <svg class="w-7 h-7" viewBox="0 0 60 60">
+                        <circle cx="16" cy="18" r="7" fill="#D5A679" stroke="#5D4037" stroke-width="2.5"/>
+                        <circle cx="44" cy="18" r="7" fill="#D5A679" stroke="#5D4037" stroke-width="2.5"/>
+                        <circle cx="30" cy="32" r="16" fill="#E3B88C" stroke="#5D4037" stroke-width="2.5"/>
+                        <circle cx="24" cy="29" r="2" fill="#5D4037"/><circle cx="36" cy="29" r="2" fill="#5D4037"/>
+                        <circle cx="30" cy="34" r="2.2" fill="#5D4037"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cần kim gạt đĩa (Tonearm) -->
+              <svg id="tonearmSvg" class="tonearm w-14 h-20 absolute right-2 top-0 pointer-events-none" viewBox="0 0 60 90">
+                <circle cx="46" cy="14" r="8" fill="#FFF6DF" stroke="#5D4037" stroke-width="2.5"/>
+                <path d="M46 14 L38 56 L22 72" stroke="#5D4037" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="15" y="68" width="11" height="7" rx="2" transform="rotate(-38 20 71)" fill="#E57373" stroke="#5D4037" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <!-- Thanh hiển thị tên bài hát chạy ngang -->
+            <div class="bg-[#FFFDF7] border border-[#D4A75A] rounded-full px-3 py-1 mt-2 overflow-hidden flex items-center gap-1.5">
+              <span class="text-xs text-amber-700 shrink-0">♫</span>
+              <div class="overflow-hidden w-full">
+                <span id="trackTitleMarquee" class="marquee-text text-xs font-monoRetro font-bold text-cocoa">
+                  teddy lofi lullaby — honey music box
+                </span>
+              </div>
+            </div>
+
+            <!-- Các nút điều khiển nhạc dạng bánh quy / trái tim -->
+            <div class="flex items-center justify-center gap-2 mt-2.5">
+              <button onclick="prevTrack()" title="Bài trước" class="w-8 h-8 rounded-full bg-[#FFF9E6] hover:bg-white border-2 border-[#B9893E] text-cocoa flex items-center justify-center text-xs font-bold shadow-sm active:scale-95 transition">
+                ⏮
+              </button>
+              <button onclick="togglePlay()" id="playPauseBtn" title="Phát / Tạm dừng" class="w-10 h-10 rounded-full bg-[#F6BE4F] hover:bg-[#F9CA68] border-2 border-[#5D4037] text-cocoa flex items-center justify-center text-sm font-bold shadow active:scale-95 transition">
+                ▶
+              </button>
+              <button onclick="nextTrack()" title="Bài tiếp theo" class="w-8 h-8 rounded-full bg-[#FFF9E6] hover:bg-white border-2 border-[#B9893E] text-cocoa flex items-center justify-center text-xs font-bold shadow-sm active:scale-95 transition">
+                ⏭
+              </button>
+              <button onclick="togglePlaylistDrawer()" title="Danh sách nhạc & Tải nhạc lên" class="px-2.5 h-8 rounded-full bg-[#FFCDD2] hover:bg-[#F8BBD0] border-2 border-[#5D4037] text-cocoa flex items-center justify-center text-[11px] font-bold shadow-sm active:scale-95 transition gap-1">
+                <span>🎵</span>
+                <span>Nhạc</span>
+              </button>
+            </div>
+
+            <!-- Thanh âm lượng nhỏ gọn -->
+            <div class="flex items-center gap-2 mt-2 px-2">
+              <span class="text-[11px] text-cocoa">🔊</span>
+              <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.85" oninput="changeVolume(this.value)" class="w-full h-1.5 accent-amber-600 bg-amber-200 rounded-lg cursor-pointer" />
+            </div>
+
+            <!-- Ngăn kéo danh sách phát & tải bất kỳ nhạc nào -->
+            <div id="playlistDrawer" class="hidden mt-3 pt-2.5 border-t border-dashed border-[#C89646] text-xs">
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <span class="font-bold text-cocoa">Danh sách phát:</span>
+                <button onclick="openAddMusicModal()" class="text-[11px] bg-white px-2.5 py-1 rounded-full border-2 border-[#5D4037] hover:bg-amber-50 font-bold text-cocoa shadow-2xs">
+                  + Tải nhạc lên
+                </button>
+              </div>
+              <ul id="playlistItems" class="space-y-1 max-h-36 overflow-y-auto pr-1"></ul>
+            </div>
+          </div>
+
+          <!-- 3. MENU ĐIỀU HƯỚNG DỌC VỚI ICON VẼ TAY -->
+          <nav class="w-full space-y-2 px-1">
+            <button onclick="switchTab('home')" data-tab="home" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl font-bold text-base transition bg-white/90 border-2 border-[#E6C5CE] text-cocoa shadow-sm">
+              <span class="text-lg">🌸</span>
+              <span>home</span>
+            </button>
+            <button onclick="switchTab('bots')" data-tab="bots" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl font-bold text-base transition hover:bg-white/70 border-2 border-transparent text-cocoa">
+              <span class="text-sm font-monoRetro">ʕ•ᴥ•ʔ</span>
+              <span>bots</span>
+              <span id="botCountBadge" class="ml-auto text-xs bg-[#F8D0DC] px-2 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchTab('diary')" data-tab="diary" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl font-bold text-base transition hover:bg-white/70 border-2 border-transparent text-cocoa">
+              <span class="text-lg">✏️</span>
+              <span>diary</span>
+            </button>
+            <button onclick="switchTab('art')" data-tab="art" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl font-bold text-base transition hover:bg-white/70 border-2 border-transparent text-cocoa">
+              <span class="text-lg">⭐</span>
+              <span>art</span>
+            </button>
+            <button onclick="switchTab('updates')" data-tab="updates" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl font-bold text-base transition hover:bg-white/70 border-2 border-transparent text-cocoa">
+              <span class="text-lg">💌</span>
+              <span>updates</span>
+            </button>
+          </nav>
+
+          <!-- 4. Cụm 3 chú gấu đang chuyển động ở chân cột trái -->
+          <div class="mt-6 pt-2 flex items-end justify-center gap-2 select-none" title="Các bé gấu đang vui đùa & ngủ trưa">
+            <!-- Gấu 1: vẫy tay -->
+            <svg class="w-11 h-12 anim-wave" viewBox="0 0 60 65">
+              <circle cx="17" cy="16" r="6.5" fill="#D5A679" stroke="#5D4037" stroke-width="2.2"/>
+              <circle cx="43" cy="16" r="6.5" fill="#D5A679" stroke="#5D4037" stroke-width="2.2"/>
+              <circle cx="30" cy="27" r="15" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+              <ellipse cx="30" cy="48" rx="12" ry="11" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+              <circle cx="25" cy="25" r="1.8" fill="#5D4037"/><circle cx="35" cy="25" r="1.8" fill="#5D4037"/>
+              <circle cx="30" cy="29" r="1.8" fill="#5D4037"/>
+              <circle cx="21" cy="29" r="2.3" fill="#F4979C" opacity="0.75"/><circle cx="39" cy="29" r="2.3" fill="#F4979C" opacity="0.75"/>
+            </svg>
+            <!-- Gấu 2: nhảy nhót -->
+            <svg class="w-11 h-12 anim-bounce" style="animation-delay: 0.4s" viewBox="0 0 60 65">
+              <circle cx="17" cy="16" r="6.5" fill="#C9976B" stroke="#5D4037" stroke-width="2.2"/>
+              <circle cx="43" cy="16" r="6.5" fill="#C9976B" stroke="#5D4037" stroke-width="2.2"/>
+              <circle cx="30" cy="27" r="15" fill="#D8AB7E" stroke="#5D4037" stroke-width="2.2"/>
+              <ellipse cx="30" cy="48" rx="12" ry="11" fill="#D8AB7E" stroke="#5D4037" stroke-width="2.2"/>
+              <path d="M23 25 Q25 22 27 25" stroke="#5D4037" stroke-width="1.8" fill="none"/>
+              <path d="M33 25 Q35 22 37 25" stroke="#5D4037" stroke-width="1.8" fill="none"/>
+              <circle cx="30" cy="29" r="1.8" fill="#5D4037"/>
+              <circle cx="21" cy="29" r="2.3" fill="#F4979C" opacity="0.75"/><circle cx="39" cy="29" r="2.3" fill="#F4979C" opacity="0.75"/>
+            </svg>
+            <!-- Gấu 3: nằm ngủ có chữ Zzz bay lên -->
+            <div class="relative">
+              <span class="anim-zzz-1 absolute -top-3 right-2 text-[10px] font-bold text-cocoaLight">z</span>
+              <span class="anim-zzz-2 absolute -top-5 right-0 text-xs font-bold text-cocoaLight">Z</span>
+              <svg class="w-14 h-11" viewBox="0 0 80 55">
+                <!-- Gối nhỏ -->
+                <ellipse cx="40" cy="44" rx="34" ry="7" fill="#FFF8EE" stroke="#D9BFA9" stroke-width="2"/>
+                <!-- Thân gấu nằm nghiêng -->
+                <ellipse cx="45" cy="35" rx="20" ry="11" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+                <circle cx="24" cy="31" r="12" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+                <circle cx="17" cy="22" r="5" fill="#D5A679" stroke="#5D4037" stroke-width="2"/>
+                <circle cx="31" cy="22" r="5" fill="#D5A679" stroke="#5D4037" stroke-width="2"/>
+                <path d="M19 31 Q21 33 23 31" stroke="#5D4037" stroke-width="1.8" fill="none"/>
+                <path d="M26 31 Q28 33 30 31" stroke="#5D4037" stroke-width="1.8" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ================= CỘT PHẢI (KHU VỰC NỘI DUNG CHÍNH) ================= -->
+        <main class="md:col-span-8 space-y-6">
+
+          <!-- TAB 1: HOME -->
+          <section id="tab-home" class="space-y-6">
+            <!-- Banner chào mừng có nơ và cúc áo -->
+            <div class="bg-[#FDF2E9] border-2 border-[#E5C8B3] rounded-2xl p-4 sm:p-5 relative shadow-sm">
+              <div class="flex items-center justify-center gap-2 sm:gap-3 bg-white border-2 border-[#E5C8B3] rounded-full py-1.5 px-4 max-w-md mx-auto -mt-8 mb-3 shadow-sm">
+                <span class="text-pink-400">🎀</span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#D7A87E] border border-[#5D4037] inline-block"></span>
+                <h2 id="welcomeBannerTitle" data-key="welcomeBannerTitle" class="editable-field font-bold text-cocoa text-sm sm:text-base">Cục Bột Biết Suy Tư ʕ•ᴥ•ʔ</h2>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#D7A87E] border border-[#5D4037] inline-block"></span>
+                <span class="text-pink-400">🎀</span>
+              </div>
+
+              <!-- Đoạn giới thiệu font máy chữ + Sticker thỏ & gấu uống trà mật ong -->
+              <div class="relative pr-2 sm:pr-24">
+                <p id="welcomeIntroText" data-key="welcomeIntro" class="editable-field font-monoRetro text-xs sm:text-sm leading-relaxed text-cocoa whitespace-pre-line">
+                  Chào mừng bạn ghé thăm Cục Bột Biết Suy Tư — góc nhỏ viền ren ấm áp của tớ! ✿
+                  Đây là nơi lưu giữ những bé nhân vật (Bots) được chăm chút bằng cả tấm lòng, những mẩu chuyện ngọt ngào xen lẫn chút day dứt.
+                  Hãy pha một tách trà mật ong ấm, bật chiếc đĩa than bên trái và chọn một người bạn đồng hành nhé!
+                </p>
+
+                <!-- Sticker Thỏ & Gấu cụng tách trà mật ong (chuyển động nhẹ) -->
+                <div class="mt-3 sm:mt-0 sm:absolute sm:bottom-0 sm:right-0 flex justify-end">
+                  <svg class="w-24 h-20 anim-bounce" viewBox="0 0 110 85">
+                    <!-- Bé thỏ trắng -->
+                    <ellipse cx="26" cy="22" rx="5" ry="15" transform="rotate(-10 26 22)" fill="#FFFDF9" stroke="#5D4037" stroke-width="2.2"/>
+                    <ellipse cx="38" cy="22" rx="5" ry="15" transform="rotate(10 38 22)" fill="#FFFDF9" stroke="#5D4037" stroke-width="2.2"/>
+                    <circle cx="32" cy="45" r="15" fill="#FFFDF9" stroke="#5D4037" stroke-width="2.2"/>
+                    <ellipse cx="32" cy="68" rx="13" ry="12" fill="#FFFDF9" stroke="#5D4037" stroke-width="2.2"/>
+                    <circle cx="28" cy="43" r="1.8" fill="#5D4037"/><circle cx="37" cy="43" r="1.8" fill="#5D4037"/>
+                    <circle cx="25" cy="47" r="2.5" fill="#F8BBD0"/>
+                    <!-- Bé gấu nâu -->
+                    <circle cx="64" cy="31" r="6.5" fill="#D5A679" stroke="#5D4037" stroke-width="2.2"/>
+                    <circle cx="88" cy="31" r="6.5" fill="#D5A679" stroke="#5D4037" stroke-width="2.2"/>
+                    <circle cx="76" cy="45" r="15" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+                    <ellipse cx="76" cy="68" rx="13" ry="12" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+                    <circle cx="71" cy="43" r="1.8" fill="#5D4037"/><circle cx="81" cy="43" r="1.8" fill="#5D4037"/>
+                    <ellipse cx="76" cy="48" rx="5" ry="4" fill="#FFF8EE"/>
+                    <circle cx="76" cy="46.5" r="1.6" fill="#5D4037"/>
+                    <!-- 2 tách trà mật ong ở giữa -->
+                    <rect x="43" y="57" width="10" height="9" rx="2" fill="#FFE082" stroke="#5D4037" stroke-width="1.8"/>
+                    <rect x="55" y="57" width="10" height="9" rx="2" fill="#FFCDD2" stroke="#5D4037" stroke-width="1.8"/>
+                    <text x="51" y="50" font-size="10" fill="#E57373">♥</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- FEATURED TEDDIES (Các bé Bot nổi bật được ghim) -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 mx-auto sm:mx-0">
+                  <span class="text-pink-400 text-sm">✿ ♡</span>
+                  <h3 class="font-bold text-base sm:text-lg tracking-wider text-cocoa uppercase">FEATURED TEDDIES</h3>
+                  <span class="text-pink-400 text-sm">♡ ✿</span>
+                </div>
+                <button onclick="handleAddCharacterClick()" class="mx-auto sm:mx-0 px-3.5 py-1.5 rounded-full bg-[#F6C85F] hover:bg-[#F9D478] border-2 border-[#5D4037] text-xs font-bold text-cocoa shadow-xs transition flex items-center gap-1">
+                  <span>+ Thêm nhân vật</span>
+                </button>
+              </div>
+
+              <div id="featuredBotsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <!-- Render bằng JS -->
+              </div>
+            </div>
+
+            <!-- Hàng dưới: Have a souvenir + Bảng Updates giấy kẻ ngang dán nơ -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch pt-2">
+              <!-- Hộp Have a souvenir / Link nút -->
+              <div class="sm:col-span-5 mini-lace-card p-4 flex flex-col items-center justify-center text-center bg-[#FFF9F4]">
+                <h4 id="souvenirTitle" data-key="souvenirTitle" class="editable-field font-bold text-sm text-cocoa mb-2">Have a souvenir! 🧸</h4>
+                <div class="my-1">
+                  <svg class="w-12 h-12 mx-auto anim-wave" viewBox="0 0 60 60">
+                    <circle cx="17" cy="16" r="6.5" fill="#D5A679" stroke="#5D4037" stroke-width="2.2"/>
+                    <circle cx="43" cy="16" r="6.5" fill="#D5A679" stroke="#5D4037" stroke-width="2.2"/>
+                    <circle cx="30" cy="28" r="15" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+                    <ellipse cx="30" cy="48" rx="11" ry="9" fill="#E3B88C" stroke="#5D4037" stroke-width="2.2"/>
+                    <circle cx="25" cy="26" r="1.8" fill="#5D4037"/><circle cx="35" cy="26" r="1.8" fill="#5D4037"/>
+                    <circle cx="30" cy="30" r="1.8" fill="#5D4037"/>
+                  </svg>
+                </div>
+                <p id="souvenirSubtitle" data-key="souvenirSubtitle" class="editable-field text-[11px] text-cocoaLight mb-2.5">Chia sẻ góc nhỏ này với bạn bè nhé!</p>
+                <button onclick="copyPortalLink()" class="px-3.5 py-1.5 rounded-full bg-[#FCE4EC] hover:bg-[#F8BBD0] border border-[#D8A7B8] text-xs font-bold text-cocoa transition flex items-center gap-1.5 shadow-sm">
+                  <span>🔗</span>
+                  <span id="copyLinkBtnText">Copy Link Badge</span>
+                </button>
+              </div>
+
+              <!-- Bảng Updates dán băng dính hồng & 2 bé gấu nhảy múa -->
+              <div class="sm:col-span-7 relative">
+                <!-- Băng dính hồng trên đỉnh -->
+                <div class="washi-tape washi-pink w-24 h-5 mx-auto -mb-2.5 relative z-10 rounded-sm"></div>
+                <div class="lined-paper border-2 border-[#DEC7B7] rounded-2xl p-4 shadow-md transform sm:rotate-1 relative">
+                  <div class="flex items-center justify-between border-b border-dashed border-[#D6BFA9] pb-1 mb-2">
+                    <span class="text-pink-400 text-base">🎀</span>
+                    <h4 class="font-bold text-base text-cocoa">Updates</h4>
+                    <button onclick="switchTab('updates')" class="text-[11px] text-cocoaLight hover:underline">xem tất cả →</button>
+                  </div>
+                  <ul id="homeUpdatesList" class="font-monoRetro text-xs text-cocoa space-y-1.5 pr-12">
+                    <!-- Render bằng JS -->
+                  </ul>
+
+                  <!-- 2 bé gấu nhỏ nhảy múa ở góc phải bảng Updates -->
+                  <svg class="w-16 h-12 absolute bottom-2 right-2 anim-bounce pointer-events-none" viewBox="0 0 90 60">
+                    <!-- Gấu trái -->
+                    <circle cx="14" cy="14" r="5" fill="#D5A679" stroke="#5D4037" stroke-width="2"/>
+                    <circle cx="32" cy="14" r="5" fill="#D5A679" stroke="#5D4037" stroke-width="2"/>
+                    <circle cx="23" cy="23" r="12" fill="#E3B88C" stroke="#5D4037" stroke-width="2"/>
+                    <ellipse cx="23" cy="42" rx="9" ry="9" fill="#E3B88C" stroke="#5D4037" stroke-width="2"/>
+                    <circle cx="19" cy="22" r="1.5" fill="#5D4037"/><circle cx="27" cy="22" r="1.5" fill="#5D4037"/>
+                    <!-- Gấu phải -->
+                    <circle cx="56" cy="14" r="5" fill="#C9976B" stroke="#5D4037" stroke-width="2"/>
+                    <circle cx="74" cy="14" r="5" fill="#C9976B" stroke="#5D4037" stroke-width="2"/>
+                    <circle cx="65" cy="23" r="12" fill="#D8AB7E" stroke="#5D4037" stroke-width="2"/>
+                    <ellipse cx="65" cy="42" rx="9" ry="9" fill="#D8AB7E" stroke="#5D4037" stroke-width="2"/>
+                    <circle cx="61" cy="22" r="1.5" fill="#5D4037"/><circle cx="69" cy="22" r="1.5" fill="#5D4037"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: BOTS (THƯ VIỆN NHÂN VẬT ROLEPLAY) -->
+          <section id="tab-bots" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FDF2E9] border-2 border-[#E5C8B3] rounded-2xl p-3.5">
+              <div>
+                <h2 class="font-bold text-lg text-cocoa flex items-center gap-2">
+                  <span>🧸 Thư Viện Nhân Vật</span>
+                </h2>
+                <p class="text-xs text-cocoaLight">Tự do thêm, chỉnh sửa hoặc xóa nhân vật của riêng bạn</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Nút thêm nhân vật luôn hiển thị rõ ràng -->
+                <button onclick="handleAddCharacterClick()" class="px-3.5 py-2 rounded-full bg-[#F6C85F] hover:bg-[#F9D478] border-2 border-[#5D4037] text-xs font-bold text-cocoa shadow-sm transition flex items-center gap-1">
+                  <span>+ Thêm nhân vật</span>
+                </button>
+                <!-- Nút xóa tất cả nhân vật khi đang mở Admin -->
+                <button id="deleteAllBotsBtn" onclick="askDeleteAllBots()" class="admin-only hidden px-3 py-2 rounded-full bg-[#FFCDD2] hover:bg-red-300 border-2 border-[#5D4037] text-xs font-bold text-cocoa shadow-sm transition">
+                  🗑️ Xóa tất cả
+                </button>
+              </div>
+            </div>
+
+            <!-- Thanh tìm kiếm & Bộ lọc Tags -->
+            <div class="space-y-2.5">
+              <div class="relative">
+                <input type="text" id="botSearchInput" oninput="renderBots()" placeholder="Tìm tên nhân vật, tính cách, từ khóa..." class="w-full pl-9 pr-4 py-2 rounded-full bg-white border-2 border-[#E5C8B3] focus:border-[#C89646] focus:outline-none text-xs sm:text-sm text-cocoa" />
+                <span class="absolute left-3.5 top-2.5 text-xs">🔍</span>
+              </div>
+              <div id="tagFilterBar" class="flex flex-wrap gap-1.5">
+                <!-- Render tags bằng JS -->
+              </div>
+            </div>
+
+            <!-- Danh sách thẻ Bot -->
+            <div id="allBotsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Render bằng JS -->
+            </div>
+          </section>
+
+          <!-- TAB 3: DIARY / LORE -->
+          <section id="tab-diary" class="hidden space-y-4">
+            <div class="bg-[#FDF2E9] border-2 border-[#E5C8B3] rounded-2xl p-4">
+              <h2 id="diaryHeaderTitle" data-key="diaryHeaderTitle" class="editable-field font-bold text-lg text-cocoa mb-1">✏️ Sổ Tay & Thế Giới Quan</h2>
+              <p id="diaryHeaderSub" data-key="diaryHeaderSub" class="editable-field text-xs text-cocoaLight">Những ghi chép nhỏ về cách chơi bot và lưu ý khi ghé thăm</p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="mini-lace-card p-5 relative">
+                <div class="washi-tape w-20 h-4 mx-auto -mt-7 mb-2 rounded-sm"></div>
+                <h3 id="diaryGuideTitle" data-key="diaryGuideTitle" class="editable-field font-bold text-sm text-cocoa mb-2 flex items-center gap-1.5">
+                  🍯 Hướng dẫn nhỏ cho bạn mới:
+                </h3>
+                <div id="diaryGuideText" data-key="diaryGuideText" class="editable-field font-monoRetro text-xs sm:text-sm text-cocoa space-y-2 leading-relaxed whitespace-pre-line">
+• Bấm nút Lore / Chi tiết dưới mỗi thẻ nhân vật để đọc trước bối cảnh và lời mở đầu (Greeting).
+• Bấm nút Chat để mở thẳng trang trò chuyện với nhân vật đó.
+• Bạn có thể bật chế độ Chỉnh sửa văn bản trong thanh Admin để sửa trực tiếp mọi dòng chữ trên trang!
+                </div>
+              </div>
+
+              <div class="mini-lace-card p-5 bg-[#FFF9FB]">
+                <h3 id="diaryNoteTitle" data-key="diaryNoteTitle" class="editable-field font-bold text-sm text-cocoa mb-2 flex items-center gap-1.5">
+                  🍓 Góc tâm sự của Cục Bột Biết Suy Tư:
+                </h3>
+                <p id="diaryNoteText" data-key="diaryNoteText" class="editable-field font-monoRetro text-xs sm:text-sm text-cocoa leading-relaxed whitespace-pre-line">
+                  Mỗi nhân vật ở Cục Bột Biết Suy Tư đều được viết từ những ý tưởng ngẫu hứng vào ban đêm cùng một cốc cacao nóng. Cảm ơn cậu đã dừng chân và dành tình cảm cho các bé! ʕ•ᴥ•ʔ ♡
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: ART / GALLERY -->
+          <section id="tab-art" class="hidden space-y-4">
+            <div class="bg-[#FDF2E9] border-2 border-[#E5C8B3] rounded-2xl p-4">
+              <h2 id="artHeaderTitle" data-key="artHeaderTitle" class="editable-field font-bold text-lg text-cocoa mb-1">⭐ Góc Tranh & Ghi Chú Nhỏ</h2>
+              <p id="artHeaderSub" data-key="artHeaderSub" class="editable-field text-xs text-cocoaLight">Nơi lưu giữ moodboard, phác thảo nhân vật và những điều đáng yêu</p>
+            </div>
+            <div class="mini-lace-card p-5 bg-[#FFFDF9]">
+              <p id="artBodyText" data-key="artBodyText" class="editable-field font-monoRetro text-xs sm:text-sm text-cocoa leading-relaxed whitespace-pre-line">
+                Bạn có thể mở khóa Admin (mật khẩu 1234) và bật "Chỉnh sửa văn bản" để tự do viết lại nội dung khu vực này theo ý thích của mình nhé! 🧸✨
+              </p>
+            </div>
+          </section>
+
+          <!-- TAB 5: UPDATES -->
+          <section id="tab-updates" class="hidden space-y-4">
+            <div class="flex items-center justify-between bg-[#FDF2E9] border-2 border-[#E5C8B3] rounded-2xl p-4">
+              <div>
+                <h2 class="font-bold text-lg text-cocoa">💌 Nhật Ký Cập Nhật</h2>
+                <p class="text-xs text-cocoaLight">Lịch sử thêm nhân vật mới và nâng cấp góc nhỏ</p>
+              </div>
+              <button onclick="openAddUpdateModal()" class="admin-only hidden px-3 py-1.5 rounded-full bg-[#FCE4EC] hover:bg-[#F8BBD0] border-2 border-[#5D4037] text-xs font-bold text-cocoa">
+                + Thêm dòng Update
+              </button>
+            </div>
+
+            <div class="lined-paper border-2 border-[#DEC7B7] rounded-2xl p-5 shadow-sm">
+              <ul id="fullUpdatesList" class="font-monoRetro text-xs sm:text-sm text-cocoa space-y-2.5">
+                <!-- Render bằng JS -->
+              </ul>
+            </div>
+          </section>
+
+        </main>
+      </div>
+
+      <!-- THANH QUẢN TRỊ ADMIN (GÓC DƯỚI PHẢI) -->
+      <div class="mt-6 pt-4 border-t border-dashed border-[#E5C8B3] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="footerCreditText" data-key="footerCreditText" class="editable-field text-cocoaLight font-monoRetro">Cục Bột Biết Suy Tư · made with honey & lace ʕ•ᴥ•ʔ</span>
+
+        <!-- Nút mở khóa Admin khi đang khóa -->
+        <div id="adminLockedBox" class="flex items-center gap-2">
+          <button onclick="openAdminLoginModal()" class="px-3.5 py-1.5 rounded-full bg-[#FAF0E6] hover:bg-[#F3E1D0] border border-[#D9BFA9] text-cocoa font-semibold flex items-center gap-1.5 transition">
+            <span>🔒</span>
+            <span>Admin (Chỉnh sửa)</span>
+          </button>
+        </div>
+
+        <!-- Thanh công cụ khi đã mở khóa Admin (Mật khẩu: 1234) -->
+        <div id="adminUnlockedBar" class="hidden flex flex-wrap items-center gap-1.5 bg-[#FFF6EB] border-2 border-[#D9BFA9] rounded-2xl px-3 py-2 shadow-sm">
+          <span class="font-bold text-cocoa mr-1 flex items-center gap-1">🔓 Admin:</span>
+          <button onclick="openBotFormModal()" class="px-2.5 py-1 rounded-full bg-[#F6C85F] hover:bg-[#F9D478] border border-[#5D4037] font-bold text-cocoa transition">+ Thêm nhân vật</button>
+          <button id="toggleInlineEditBtn" onclick="toggleInlineTextEditing()" class="px-2.5 py-1 rounded-full bg-white hover:bg-pink-50 border border-[#C89646] font-bold text-cocoa transition">✍️ Sửa văn bản: TẮT</button>
+          <button onclick="openSiteSettingsModal()" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 border border-[#C89646] font-semibold text-cocoa transition">⚙️ Form chữ</button>
+          <button onclick="askDeleteAllBots()" class="px-2.5 py-1 rounded-full bg-[#FFCDD2] hover:bg-red-300 border border-[#5D4037] font-bold text-cocoa transition">🗑️ Xóa hết Bot</button>
+          <button onclick="exportDataJson()" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 border border-[#C89646] font-semibold text-cocoa transition">⬇ Sao lưu</button>
+          <label class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 border border-[#C89646] font-semibold text-cocoa transition cursor-pointer">
+            ⬆ Khôi phục
+            <input type="file" accept=".json" onchange="importDataJson(event)" class="hidden" />
+          </label>
+          <button onclick="lockAdmin()" class="px-2.5 py-1 rounded-full bg-gray-200 hover:bg-gray-300 border border-[#5D4037] font-bold text-cocoa transition">Khóa</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= HỘP THOẠI THÔNG BÁO (TOAST) ================= -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#5D4037] text-[#FFFDF7] px-4 py-2 rounded-full text-xs font-bold shadow-lg border-2 border-[#F6C85F]">
+    Thông báo!
+  </div>
+
+  <!-- ================= MODAL 1: ĐĂNG NHẬP ADMIN ================= -->
+  <div id="adminLoginModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream border-4 border-[#E5C8B3] rounded-3xl max-w-xs w-full p-5 shadow-xl text-center relative">
+      <div class="text-2xl mb-1">🧸🔑</div>
+      <h3 class="font-bold text-base text-cocoa mb-1">Mở khóa Admin Mode</h3>
+      <p class="text-xs text-cocoaLight mb-3">Nhập mật khẩu chủ trang (mặc định: 1234)</p>
+      <input type="password" id="adminPasswordInput" onkeydown="if(event.key==='Enter') submitAdminLogin()" placeholder="••••" class="w-full text-center tracking-widest font-monoRetro text-base py-2 px-3 rounded-xl border-2 border-[#DFC3AE] focus:border-[#C89646] focus:outline-none mb-2" />
+      <p id="adminLoginError" class="text-xs text-red-500 hidden mb-2">Mật khẩu chưa đúng rồi, thử lại nhé!</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="closeModal('adminLoginModal')" class="flex-1 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold text-cocoa">Hủy</button>
+        <button onclick="submitAdminLogin()" class="flex-1 py-2 rounded-xl bg-[#F6C85F] hover:bg-[#F9D478] border border-[#5D4037] text-xs font-bold text-cocoa">Mở khóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: XEM CHI TIẾT / LORE NHÂN VẬT ================= -->
+  <div id="botDetailModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream border-4 border-[#E5C8B3] rounded-3xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative">
+      <button onclick="closeModal('botDetailModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FCE4EC] hover:bg-[#F8BBD0] border border-[#5D4037] font-bold text-cocoa flex items-center justify-center">✕</button>
+
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-4">
+        <div class="w-24 h-24 rounded-2xl border-2 border-[#DFC3AE] overflow-hidden bg-[#FDF3E7] shrink-0 shadow-sm">
+          <img id="detailAvatar" src="" alt="Avatar" class="w-full h-full object-cover" />
+        </div>
+        <div class="text-center sm:text-left">
+          <h3 id="detailName" class="text-xl font-bold text-cocoa">Tên nhân vật</h3>
+          <p id="detailTagline" class="text-xs text-cocoaLight italic mb-2">Tagline</p>
+          <div id="detailTags" class="flex flex-wrap justify-center sm:justify-start gap-1"></div>
+        </div>
+      </div>
+
+      <div class="bg-[#FFF8F0] border-2 border-dashed border-[#E5C8B3] rounded-2xl p-4 mb-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-cocoaLight mb-1.5">📖 Cốt truyện & Lời mở đầu:</h4>
+        <p id="detailLore" class="font-monoRetro text-xs sm:text-sm text-cocoa whitespace-pre-line leading-relaxed"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="detailEditBtn" class="admin-only hidden px-3.5 py-2 rounded-full bg-white hover:bg-amber-50 border border-[#C89646] text-xs font-bold text-cocoa">✏️ Chỉnh sửa</button>
+        <a id="detailChatLink" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-[#F6C85F] hover:bg-[#F9D478] border-2 border-[#5D4037] text-xs sm:text-sm font-bold text-cocoa shadow-sm flex items-center gap-1.5">
+          <span>💬</span>
+          <span>Bắt đầu Chat với Bot</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: THÊM / SỬA NHÂN VẬT (ADMIN) ================= -->
+  <div id="botFormModal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream border-4 border-[#E5C8B3] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="botFormTitle" class="font-bold text-lg text-cocoa">🧸 Thêm Nhân Vật Mới</h3>
+        <button onclick="closeModal('botFormModal')" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 font-bold text-cocoa">✕</button>
+      </div>
+
+      <form id="botForm" onsubmit="saveBotForm(event)" class="space-y-3 text-xs sm:text-sm">
+        <input type="hidden" id="botIdInput" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-cocoa mb-1">Tên nhân vật *</label>
+            <input type="text" id="botNameInput" required placeholder="VD: Barnaby / Bé Gấu Mật Ong" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white focus:outline-none focus:border-[#C89646]" />
+          </div>
+          <div>
+            <label class="block font-bold text-cocoa mb-1">Biệt danh / Tagline</label>
+            <input type="text" id="botTaglineInput" placeholder="VD: Thợ làm bánh ngọt ngào" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white focus:outline-none focus:border-[#C89646]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Ảnh đại diện (Dán link URL hoặc tải ảnh từ máy)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="botAvatarUrlInput" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white focus:outline-none focus:border-[#C89646]" />
+            <label class="px-3 py-2 rounded-xl bg-[#FCE4EC] hover:bg-[#F8BBD0] border border-[#D8A7B8] text-xs font-bold text-cocoa text-center cursor-pointer shrink-0">
+              📁 Tải ảnh lên
+              <input type="file" accept="image/*" onchange="handleBotImageUpload(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Tags phân loại (cách nhau bằng dấu phẩy)</label>
+          <input type="text" id="botTagsInput" placeholder="#Fluff, #Cozy, #Fantasy" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white focus:outline-none focus:border-[#C89646]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Mô tả ngắn (hiện ngoài thẻ)</label>
+          <input type="text" id="botShortDescInput" placeholder="Một câu giới thiệu ngắn gọn về bé..." class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white focus:outline-none focus:border-[#C89646]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Cốt truyện / Lời mở đầu chi tiết (Lore & Greeting)</label>
+          <textarea id="botLoreInput" rows="4" placeholder="Nhập bối cảnh, tính cách và đoạn chào mở đầu của bot..." class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white font-monoRetro text-xs focus:outline-none focus:border-[#C89646]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Link trò chuyện (Character.AI / JanitorAI / Chub...)</label>
+          <input type="url" id="botLinkInput" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white focus:outline-none focus:border-[#C89646]" />
+        </div>
+
+        <label class="flex items-center gap-2 cursor-pointer pt-1">
+          <input type="checkbox" id="botFeaturedInput" class="w-4 h-4 accent-amber-500 rounded" />
+          <span class="font-bold text-cocoa text-xs">Ghim lên mục "FEATURED TEDDIES" ở trang chủ</span>
+        </label>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-dashed border-[#E5C8B3]">
+          <button type="button" onclick="closeModal('botFormModal')" class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-bold text-cocoa">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#F6C85F] hover:bg-[#F9D478] border-2 border-[#5D4037] text-xs font-bold text-cocoa shadow-sm">💾 Lưu nhân vật</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: XÁC NHẬN XÓA NHÂN VẬT ================= -->
+  <div id="deleteConfirmModal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream border-4 border-[#E5C8B3] rounded-3xl max-w-xs w-full p-5 text-center shadow-xl">
+      <div class="text-3xl mb-2">🧸💧</div>
+      <h3 id="deleteConfirmTitle" class="font-bold text-base text-cocoa mb-1">Tạm biệt bé bot này?</h3>
+      <p id="deleteConfirmText" class="text-xs text-cocoaLight mb-4">Bạn có chắc muốn xóa nhân vật này khỏi thư viện không?</p>
+      <div class="flex gap-2">
+        <button onclick="closeModal('deleteConfirmModal')" class="flex-1 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-bold text-cocoa">Giữ lại</button>
+        <button onclick="confirmDeleteAction()" class="flex-1 py-2 rounded-full bg-[#E57373] hover:bg-red-400 text-white text-xs font-bold shadow-sm">Xóa luôn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: THÊM NHẠC TÙY CHỈNH (BẤT KỲ FILE HOẶC LINK) ================= -->
+  <div id="addMusicModal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream border-4 border-[#E5C8B3] rounded-3xl max-w-sm w-full p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base text-cocoa">🎵 Tải lên bất kỳ nhạc nào</h3>
+        <button onclick="closeModal('addMusicModal')" class="w-7 h-7 rounded-full bg-gray-100 font-bold text-cocoa text-xs">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="bg-[#FFF8EB] border border-dashed border-[#D9BFA9] rounded-2xl p-3">
+          <label class="block font-bold text-cocoa mb-1.5">📁 Chọn file nhạc từ điện thoại / máy tính (chọn nhiều file cùng lúc được):</label>
+          <input type="file" accept="audio/*" multiple id="newMusicFile" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border file:border-[#5D4037] file:bg-[#F6C85F] file:text-cocoa file:font-bold cursor-pointer" />
+          <p class="text-[11px] text-cocoaLight mt-1">Hỗ trợ MP3, WAV, OGG, M4A... và tự động lưu vào trình duyệt!</p>
+        </div>
+
+        <div class="text-center text-[11px] text-cocoaLight font-bold">— HOẶC DÁN LINK NHẠC TRỰC TIẾP —</div>
+
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Tên bài hát (nếu dán link)</label>
+          <input type="text" id="newMusicTitle" placeholder="VD: Rainy Cafe Lofi" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Link file âm thanh (.mp3 / .ogg / .wav)</label>
+          <input type="url" id="newMusicUrl" placeholder="https://example.com/song.mp3" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeModal('addMusicModal')" class="px-3.5 py-1.5 rounded-full bg-gray-100 font-bold text-cocoa">Hủy</button>
+          <button onclick="saveCustomTrack()" class="px-4 py-1.5 rounded-full bg-[#F6C85F] border-2 border-[#5D4037] font-bold text-cocoa">Lưu vào đĩa than</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 6: CHỈNH SỬA THÔNG TIN TRANG (ADMIN) ================= -->
+  <div id="siteSettingsModal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream border-4 border-[#E5C8B3] rounded-3xl max-w-md w-full p-5 shadow-xl">
+      <h3 class="font-bold text-base text-cocoa mb-3">✏️ Chỉnh sửa thông tin trang</h3>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Tên trang chính (trên bong bóng)</label>
+          <input type="text" id="editSiteTitle" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Tên chủ trang / nhãn dán (dưới ảnh đại diện)</label>
+          <input type="text" id="editHostName" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Link ảnh đại diện Cục Bột Biết Suy Tư (để trống nếu dùng gấu vẽ tay)</label>
+          <input type="text" id="editHostAvatar" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Lời chào ở trang Home</label>
+          <textarea id="editWelcomeIntro" rows="4" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white font-monoRetro"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeModal('siteSettingsModal')" class="px-3.5 py-1.5 rounded-full bg-gray-100 font-bold text-cocoa">Hủy</button>
+          <button onclick="saveSiteSettings()" class="px-4 py-1.5 rounded-full bg-[#F6C85F] border border-[#5D4037] font-bold text-cocoa">Lưu thay đổi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 7: THÊM DÒNG UPDATE (ADMIN) ================= -->
+  <div id="addUpdateModal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream border-4 border-[#E5C8B3] rounded-3xl max-w-sm w-full p-5 shadow-xl">
+      <h3 class="font-bold text-base text-cocoa mb-3">💌 Thêm dòng Update mới</h3>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Ngày cập nhật</label>
+          <input type="text" id="newUpdateDate" placeholder="14.12.2026" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-cocoa mb-1">Nội dung cập nhật</label>
+          <input type="text" id="newUpdateText" placeholder="VD: Đã thêm bé gấu Barnaby vào thư viện!" class="w-full px-3 py-2 rounded-xl border-2 border-[#DFC3AE] bg-white" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeModal('addUpdateModal')" class="px-3.5 py-1.5 rounded-full bg-gray-100 font-bold text-cocoa">Hủy</button>
+          <button onclick="saveNewUpdate()" class="px-4 py-1.5 rounded-full bg-[#F6C85F] border border-[#5D4037] font-bold text-cocoa">Đăng Update</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // 1. DỮ LIỆU MẪU BAN ĐẦU (KHÔNG CÓ SẴN NHÂN VẬT NÀO - TRỐNG HOÀN TOÀN)
+    const DEFAULT_DATA = {
+      siteSubtitle: "góc nhỏ của",
+      siteTitle: "Cục Bột Biết Suy Tư",
+      hostName: "Cục Bột Biết Suy Tư",
+      hostAvatar: "",
+      welcomeBannerTitle: "Cục Bột Biết Suy Tư ʕ•ᴥ•ʔ",
+      welcomeIntro: "Chào mừng bạn ghé thăm Cục Bột Biết Suy Tư — góc nhỏ viền ren ấm áp của tớ! ✿\nĐây là nơi lưu giữ những bé nhân vật (Bots) được chăm chút bằng cả tấm lòng.\nHãy bật chiếc đĩa than hũ mật ong bên trái, tải bản nhạc bạn yêu thích và tự tay thêm nhân vật đầu tiên nhé!",
+      souvenirTitle: "Have a souvenir! 🧸",
+      souvenirSubtitle: "Chia sẻ Cục Bột Biết Suy Tư với bạn bè nhé!",
+      diaryHeaderTitle: "✏️ Sổ Tay & Thế Giới Quan",
+      diaryHeaderSub: "Những ghi chép nhỏ về cách chơi bot và lưu ý khi ghé thăm",
+      diaryGuideTitle: "🍯 Hướng dẫn nhỏ cho bạn mới:",
+      diaryGuideText: "• Bấm nút Lore / Chi tiết dưới mỗi thẻ nhân vật để đọc trước bối cảnh và lời mở đầu (Greeting).\n• Bấm nút Chat để mở thẳng trang trò chuyện với nhân vật đó.\n• Mở khóa Admin (mật khẩu 1234) để bật chế độ Sửa văn bản trực tiếp hoặc Thêm / Xóa nhân vật!",
+      diaryNoteTitle: "🍓 Góc tâm sự của Cục Bột Biết Suy Tư:",
+      diaryNoteText: "Mỗi nhân vật ở Cục Bột Biết Suy Tư đều được viết từ những ý tưởng ngẫu hứng vào ban đêm cùng một cốc cacao nóng. Cảm ơn cậu đã dừng chân và dành tình cảm cho các bé! ʕ•ᴥ•ʔ ♡",
+      artHeaderTitle: "⭐ Góc Tranh & Ghi Chú Nhỏ",
+      artHeaderSub: "Nơi lưu giữ moodboard, phác thảo nhân vật và những điều đáng yêu",
+      artBodyText: "Bạn có thể mở khóa Admin (mật khẩu 1234) và bật \"Sửa văn bản\" để tự do viết lại nội dung khu vực này theo ý thích của mình nhé! 🧸✨",
+      footerCreditText: "Cục Bột Biết Suy Tư · made with honey & lace ʕ•ᴥ•ʔ",
+      bots: [], // Bắt đầu với 0 nhân vật
+      updates: [
+        { date: "14.12.2026", text: "Khai trương Cục Bột Biết Suy Tư viền ren ấm áp! ʕ•ᴥ•ʔ" }
+      ]
+    };
+
+    // 2. QUẢN LÝ TRẠNG THÁI, LOCALSTORAGE & INDEXEDDB (LƯU NHẠC & ẢNH DUNG LƯỢNG LỚN)
+    const STORAGE_KEY = "cuc_bot_biet_suy_tu_portal_v3";
+    const DB_NAME = "CucBotBietSuyTuMediaDB";
+    const DB_STORE = "customTracks";
+
+    let appData = loadAppData();
+    let isAdmin = false;
+    let isInlineEditActive = false;
+    let selectedTag = "#All";
+    let deleteMode = null; // 'single' | 'all'
+    let botIdToDelete = null;
+    let pendingActionAfterLogin = null;
+
+    function loadAppData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.error("Lỗi đọc dữ liệu localStorage:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast("⚠️ Bộ nhớ văn bản đầy, hãy dùng link ảnh thay vì tải ảnh quá nặng!");
+      }
+    }
+
+    // IndexedDB để lưu các file âm thanh người dùng tải từ điện thoại/máy tính
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveTrackToDB(trackObj) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(trackObj);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function loadCustomTracksFromDB() {
+      try {
+        const db = await openMediaDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const req = tx.objectStore(DB_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function deleteTrackFromDB(id) {
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).delete(id);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // 3. TRÌNH PHÁT NHẠC HŨ MẬT ONG (WEB AUDIO API + TẢI BẤT KỲ FILE NHẠC / LINK NÀO)
+    const BUILTIN_TRACKS = [
+      { id: "builtin-1", title: "teddy lofi lullaby — honey music box", type: "synth", notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46] },
+      { id: "builtin-2", title: "rainy bakery — warm cacao waltz", type: "synth", notes: [440.00, 523.25, 659.25, 587.33, 493.88, 587.33, 783.99, 659.25] }
+    ];
+    let playlist = [...BUILTIN_TRACKS];
+    let currentTrackIdx = 0;
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    let htmlAudio = new Audio();
+    htmlAudio.volume = 0.85;
+    htmlAudio.addEventListener("ended", () => nextTrack());
+
+    async function initPlaylist() {
+      const savedTracks = await loadCustomTracksFromDB();
+      const restored = savedTracks.map(item => {
+        if (item.blob) {
+          return {
+            id: item.id,
+            title: item.title,
+            type: "url",
+            url: URL.createObjectURL(item.blob),
+            isCustom: true
+          };
+        }
+        return {
+          id: item.id,
+          title: item.title,
+          type: "url",
+          url: item.url,
+          isCustom: true
+        };
+      });
+      playlist = [...BUILTIN_TRACKS, ...restored];
+      renderPlaylist();
+      if (playlist[currentTrackIdx]) {
+        document.getElementById("trackTitleMarquee").textContent = playlist[currentTrackIdx].title;
+      }
+    }
+
+    function changeVolume(val) {
+      htmlAudio.volume = parseFloat(val);
+    }
+
+    function playSynthStep(noteFreq) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      const vol = parseFloat(document.getElementById("volumeSlider")?.value || 0.85);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(noteFreq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.005, 0.08 * vol), audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.85);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.9);
+    }
+
+    function startAudioPlayback() {
+      stopAudioPlayback(false);
+      if (playlist.length === 0) return;
+      if (currentTrackIdx >= playlist.length) currentTrackIdx = 0;
+
+      const track = playlist[currentTrackIdx];
+      document.getElementById("trackTitleMarquee").textContent = track.title;
+
+      if (track.type === "synth") {
+        let step = 0;
+        playSynthStep(track.notes[0]);
+        synthInterval = setInterval(() => {
+          step = (step + 1) % track.notes.length;
+          playSynthStep(track.notes[step]);
+        }, 650);
+      } else {
+        htmlAudio.src = track.url;
+        htmlAudio.play().catch(() => {
+          showToast("⚠️ Trình duyệt chặn tự phát hoặc link nhạc bị lỗi, hãy thử bấm Play lại!");
+        });
+      }
+
+      isPlaying = true;
+      updateMusicVisuals();
+      renderPlaylist();
+    }
+
+    function stopAudioPlayback(updateUI = true) {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+      htmlAudio.pause();
+      isPlaying = false;
+      if (updateUI) updateMusicVisuals();
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        stopAudioPlayback(true);
+      } else {
+        startAudioPlayback();
+      }
+    }
+
+    function nextTrack() {
+      if (playlist.length === 0) return;
+      currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
+      renderPlaylist();
+      if (isPlaying) startAudioPlayback();
+      else document.getElementById("trackTitleMarquee").textContent = playlist[currentTrackIdx].title;
+    }
+
+    function prevTrack() {
+      if (playlist.length === 0) return;
+      currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
+      renderPlaylist();
+      if (isPlaying) startAudioPlayback();
+      else document.getElementById("trackTitleMarquee").textContent = playlist[currentTrackIdx].title;
+    }
+
+    function selectTrack(idx) {
+      currentTrackIdx = idx;
+      renderPlaylist();
+      startAudioPlayback();
+    }
+
+    async function removeTrack(event, idx) {
+      event.stopPropagation();
+      const track = playlist[idx];
+      if (!track) return;
+
+      if (track.isCustom) {
+        await deleteTrackFromDB(track.id);
+      }
+      const wasCurrent = idx === currentTrackIdx;
+      playlist.splice(idx, 1);
+
+      if (playlist.length === 0) {
+        playlist = [...BUILTIN_TRACKS];
+      }
+      if (currentTrackIdx >= playlist.length) {
+        currentTrackIdx = 0;
+      }
+      renderPlaylist();
+      if (wasCurrent && isPlaying) {
+        startAudioPlayback();
+      } else {
+        document.getElementById("trackTitleMarquee").textContent = playlist[currentTrackIdx].title;
+      }
+      showToast("🗑️ Đã xóa bài hát khỏi danh sách!");
+    }
+
+    function updateMusicVisuals() {
+      const disc = document.getElementById("vinylDisc");
+      const arm = document.getElementById("tonearmSvg");
+      const btn = document.getElementById("playPauseBtn");
+      const notes = document.getElementById("floatingNotes");
+
+      if (isPlaying) {
+        disc.classList.remove("vinyl-paused");
+        disc.classList.add("vinyl-spinning");
+        arm.classList.add("playing");
+        btn.textContent = "❚❚";
+        notes.classList.remove("hidden");
+      } else {
+        disc.classList.remove("vinyl-spinning");
+        disc.classList.add("vinyl-paused");
+        arm.classList.remove("playing");
+        btn.textContent = "▶";
+        notes.classList.add("hidden");
+      }
+    }
+
+    function togglePlaylistDrawer() {
+      document.getElementById("playlistDrawer").classList.toggle("hidden");
+      renderPlaylist();
+    }
+
+    function renderPlaylist() {
+      const list = document.getElementById("playlistItems");
+      list.innerHTML = playlist.map((t, idx) => `
+        <li onclick="selectTrack(${idx})" class="cursor-pointer px-2 py-1.5 rounded-lg flex items-center justify-between gap-1.5 ${idx === currentTrackIdx ? 'bg-amber-200/90 font-bold text-cocoa' : 'hover:bg-white/80 text-cocoaLight'}">
+          <span class="truncate flex-1">${idx === currentTrackIdx ? '♪ ' : ''}${escapeHtml(t.title)}</span>
+          ${t.isCustom ? `<button onclick="removeTrack(event, ${idx})" title="Xóa bài này" class="text-[10px] px-1.5 py-0.5 rounded bg-red-100 hover:bg-red-200 text-red-700 font-bold shrink-0">✕</button>` : ''}
+        </li>
+      `).join("");
+    }
+
+    function openAddMusicModal() {
+      document.getElementById("newMusicTitle").value = "";
+      document.getElementById("newMusicUrl").value = "";
+      document.getElementById("newMusicFile").value = "";
+      openModal("addMusicModal");
+    }
+
+    async function saveCustomTrack() {
+      const customTitleInput = document.getElementById("newMusicTitle").value.trim();
+      const url = document.getElementById("newMusicUrl").value.trim();
+      const fileInput = document.getElementById("newMusicFile");
+
+      if (fileInput.files && fileInput.files.length > 0) {
+        for (let i = 0; i < fileInput.files.length; i++) {
+          const file = fileInput.files[i];
+          const cleanName = (fileInput.files.length === 1 && customTitleInput)
+            ? customTitleInput
+            : file.name.replace(/\.[^/.]+$/, "");
+          const trackId = "custom-" + Date.now() + "-" + i;
+
+          await saveTrackToDB({
+            id: trackId,
+            title: cleanName,
+            blob: file
+          });
+
+          const fileUrl = URL.createObjectURL(file);
+          playlist.push({
+            id: trackId,
+            title: cleanName,
+            type: "url",
+            url: fileUrl,
+            isCustom: true
+          });
+        }
+
+        currentTrackIdx = playlist.length - 1;
+        renderPlaylist();
+        startAudioPlayback();
+        closeModal("addMusicModal");
+        showToast(`🎵 Đã tải lên ${fileInput.files.length} bài nhạc mới!`);
+      } else if (url) {
+        const title = customTitleInput || "Nhạc tùy chỉnh ♫";
+        const trackId = "custom-url-" + Date.now();
+        await saveTrackToDB({
+          id: trackId,
+          title,
+          url
+        });
+        playlist.push({
+          id: trackId,
+          title,
+          type: "url",
+          url,
+          isCustom: true
+        });
+        currentTrackIdx = playlist.length - 1;
+        renderPlaylist();
+        startAudioPlayback();
+        closeModal("addMusicModal");
+        showToast("🎵 Đã thêm link nhạc mới!");
+      } else {
+        showToast("Hãy chọn ít nhất 1 file nhạc từ máy hoặc dán link nhạc!");
+      }
+    }
+
+    // 4. CHUYỂN TAB & RENDER NỘI DUNG
+    function switchTab(tabName) {
+      ["home", "bots", "diary", "art", "updates"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === tabName;
+        if (active) {
+          btn.classList.add("bg-white/90", "border-[#E6C5CE]", "shadow-sm");
+          btn.classList.remove("border-transparent");
+        } else {
+          btn.classList.remove("bg-white/90", "border-[#E6C5CE]", "shadow-sm");
+          btn.classList.add("border-transparent");
+        }
+      });
+    }
+
+    function renderAll() {
+      // Đồng bộ toàn bộ các vùng văn bản có data-key
+      document.querySelectorAll(".editable-field").forEach(el => {
+        const key = el.getAttribute("data-key");
+        if (key && appData[key] !== undefined) {
+          el.textContent = appData[key];
+        }
+      });
+
+      document.getElementById("botCountBadge").textContent = appData.bots.length;
+
+      const hostImg = document.getElementById("hostAvatarImg");
+      const hostSvg = document.getElementById("hostDefaultSvg");
+      if (appData.hostAvatar && appData.hostAvatar.trim() !== "") {
+        hostImg.src = appData.hostAvatar;
+        hostImg.classList.remove("hidden");
+        hostSvg.classList.add("hidden");
+      } else {
+        hostImg.classList.add("hidden");
+        hostSvg.classList.remove("hidden");
+      }
+
+      renderFeaturedBots();
+      renderTagFilters();
+      renderBots();
+      renderUpdates();
+      updateAdminVisibility();
+    }
+
+    function renderFeaturedBots() {
+      const container = document.getElementById("featuredBotsGrid");
+      const featured = appData.bots.filter(b => b.featured).slice(0, 3);
+      const list = featured.length > 0 ? featured : appData.bots.slice(0, 3);
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full mini-lace-card p-5 text-center bg-[#FFF9F4]">
+            <div class="text-2xl mb-1">🧸✨</div>
+            <p class="text-xs sm:text-sm font-bold text-cocoa">Chưa có nhân vật nào ở đây cả~</p>
+            <p class="text-[11px] text-cocoaLight mt-0.5 mb-3">Bấm nút <strong>"+ Thêm nhân vật"</strong> ở trên để tự tay đón bé đầu tiên về nhà nhé!</p>
+            <button onclick="handleAddCharacterClick()" class="px-4 py-1.5 rounded-full bg-[#FCE4EC] hover:bg-[#F8BBD0] border border-[#5D4037] text-xs font-bold text-cocoa transition">
+              + Thêm nhân vật ngay
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(bot => `
+        <div class="mini-lace-card p-3 flex flex-col items-center text-center relative">
+          <div class="washi-tape w-14 h-3.5 -mt-5 mb-1.5 rounded-sm"></div>
+          <div class="w-20 h-20 rounded-xl border-2 border-[#E5C8B3] overflow-hidden bg-[#FDF3E7] mb-2">
+            <img src="${escapeHtml(bot.avatar)}" onerror="this.src='https://placehold.co/200x200/F5DEC9/5D4037?text=Teddy'" alt="${escapeHtml(bot.name)}" class="w-full h-full object-cover" />
+          </div>
+          <h4 class="font-bold text-sm text-cocoa truncate w-full">${escapeHtml(bot.name)}</h4>
+          <div class="flex flex-wrap justify-center gap-1 my-1.5">
+            ${(bot.tags || []).slice(0, 2).map(t => `<span class="text-[10px] bg-[#FCE4EC] text-cocoa px-2 py-0.5 rounded-full font-semibold">${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <div class="flex items-center gap-1.5 mt-auto pt-1 w-full">
+            <button onclick="openBotDetail('${bot.id}')" class="flex-1 py-1 px-2 rounded-full bg-[#FFF6EB] hover:bg-amber-100 border border-[#DFC3AE] text-[11px] font-bold text-cocoa transition">📖 Lore</button>
+            <a href="${escapeHtml(bot.chatUrl || '#')}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1 px-2 rounded-full bg-[#F6C85F] hover:bg-[#F9D478] border border-[#5D4037] text-[11px] font-bold text-cocoa transition">💬 Chat</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTagFilters() {
+      const tagSet = new Set(["#All"]);
+      appData.bots.forEach(b => (b.tags || []).forEach(t => tagSet.add(t)));
+      const bar = document.getElementById("tagFilterBar");
+      bar.innerHTML = Array.from(tagSet).map(tag => `
+        <button onclick="selectTagFilter('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-bold border transition ${selectedTag === tag ? 'bg-[#F6C85F] border-[#5D4037] text-cocoa shadow-xs' : 'bg-white border-[#E5C8B3] text-cocoaLight hover:bg-amber-50'}">
+          ${escapeHtml(tag)}
+        </button>
+      `).join("");
+    }
+
+    function selectTagFilter(tag) {
+      selectedTag = tag;
+      renderTagFilters();
+      renderBots();
+    }
+
+    function renderBots() {
+      const query = (document.getElementById("botSearchInput").value || "").toLowerCase().trim();
+      const filtered = appData.bots.filter(b => {
+        const matchTag = selectedTag === "#All" || (b.tags || []).includes(selectedTag);
+        const matchText = !query ||
+          b.name.toLowerCase().includes(query) ||
+          (b.tagline || "").toLowerCase().includes(query) ||
+          (b.shortDesc || "").toLowerCase().includes(query) ||
+          (b.tags || []).some(t => t.toLowerCase().includes(query));
+        return matchTag && matchText;
+      });
+
+      const grid = document.getElementById("allBotsGrid");
+      if (appData.bots.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full mini-lace-card p-8 text-center bg-[#FFF9F4]">
+            <div class="text-3xl mb-2">ʕ•ᴥ•ʔ</div>
+            <p class="font-bold text-sm text-cocoa mb-1">Thư viện nhân vật đang trống</p>
+            <p class="text-xs text-cocoaLight mb-4">Bấm nút bên dưới để thêm nhân vật đầu tiên vào bộ sưu tập của bạn!</p>
+            <button onclick="handleAddCharacterClick()" class="px-5 py-2 rounded-full bg-[#F6C85F] hover:bg-[#F9D478] border-2 border-[#5D4037] text-xs font-bold text-cocoa shadow-sm">
+              + Thêm nhân vật mới
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-cocoaLight">Không tìm thấy bé nhân vật nào khớp từ khóa rồi ʕ•ᴥ•ʔ</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(bot => `
+        <div class="mini-lace-card p-4 flex flex-col justify-between relative">
+          <!-- Nút Sửa / Xóa trên từng thẻ nhân vật -->
+          <div class="admin-only ${isAdmin ? '' : 'hidden'} flex items-center justify-end gap-1.5 mb-2 pb-1.5 border-b border-dashed border-[#EAD7C5]">
+            <button onclick="openBotFormModal('${bot.id}')" class="px-2.5 py-0.5 rounded-full bg-white hover:bg-amber-100 border border-[#C89646] text-[11px] font-bold text-cocoa">✏️ Sửa</button>
+            <button onclick="askDeleteBot('${bot.id}')" class="px-2.5 py-0.5 rounded-full bg-[#FFCDD2] hover:bg-red-300 border border-[#5D4037] text-[11px] font-bold text-cocoa">🗑️ Xóa</button>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl border-2 border-[#E5C8B3] overflow-hidden bg-[#FDF3E7] shrink-0">
+              <img src="${escapeHtml(bot.avatar)}" onerror="this.src='https://placehold.co/200x200/F5DEC9/5D4037?text=Teddy'" alt="${escapeHtml(bot.name)}" class="w-full h-full object-cover" />
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-bold text-base text-cocoa truncate">${escapeHtml(bot.name)}</h3>
+              <p class="text-[11px] text-cocoaLight italic truncate mb-1.5">${escapeHtml(bot.tagline || '')}</p>
+              <div class="flex flex-wrap gap-1">
+                ${(bot.tags || []).map(t => `<span class="text-[10px] bg-[#FCE4EC] text-cocoa px-2 py-0.5 rounded-full font-semibold">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <p class="font-monoRetro text-xs text-cocoa mt-3 mb-3 line-clamp-2 leading-relaxed">
+            ${escapeHtml(bot.shortDesc || '')}
+          </p>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-dashed border-[#EAD7C5]">
+            <button onclick="openBotDetail('${bot.id}')" class="flex-1 py-1.5 px-3 rounded-full bg-[#FFF6EB] hover:bg-amber-100 border border-[#DFC3AE] text-xs font-bold text-cocoa transition">
+              📖 Xem chi tiết
+            </button>
+            <a href="${escapeHtml(bot.chatUrl || '#')}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-full bg-[#F6C85F] hover:bg-[#F9D478] border-2 border-[#5D4037] text-xs font-bold text-cocoa text-center shadow-xs transition">
+              💬 Trò chuyện
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderUpdates() {
+      const homeList = document.getElementById("homeUpdatesList");
+      const fullList = document.getElementById("fullUpdatesList");
+
+      homeList.innerHTML = appData.updates.slice(0, 3).map(u => `
+        <li>✿ <strong>{${escapeHtml(u.date)}}</strong> ${escapeHtml(u.text)}</li>
+      `).join("");
+
+      fullList.innerHTML = appData.updates.map((u, idx) => `
+        <li class="flex items-center justify-between gap-2">
+          <span>✿ <strong>{${escapeHtml(u.date)}}</strong> ${escapeHtml(u.text)}</span>
+          <button onclick="deleteUpdate(${idx})" class="admin-only ${isAdmin ? '' : 'hidden'} text-xs text-red-500 hover:underline shrink-0">[xóa]</button>
+        </li>
+      `).join("");
+    }
+
+    // 5. CHI TIẾT BOT & THÊM / SỬA / XÓA BOT
+    function handleAddCharacterClick() {
+      if (isAdmin) {
+        openBotFormModal();
+      } else {
+        pendingActionAfterLogin = () => openBotFormModal();
+        openAdminLoginModal();
+      }
+    }
+
+    function handleHostAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        appData.hostAvatar = e.target.result;
+        saveAppData();
+        renderAll();
+        showToast("📷 Đã cập nhật ảnh đại diện Host!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openBotDetail(botId) {
+      const bot = appData.bots.find(b => b.id === botId);
+      if (!bot) return;
+
+      document.getElementById("detailAvatar").src = bot.avatar;
+      document.getElementById("detailName").textContent = bot.name;
+      document.getElementById("detailTagline").textContent = bot.tagline || "";
+      document.getElementById("detailTags").innerHTML = (bot.tags || []).map(t =>
+        `<span class="text-[11px] bg-[#FCE4EC] text-cocoa px-2.5 py-0.5 rounded-full font-bold">${escapeHtml(t)}</span>`
+      ).join("");
+      document.getElementById("detailLore").textContent = bot.lore || bot.shortDesc || "Chưa có mô tả chi tiết.";
+      document.getElementById("detailChatLink").href = bot.chatUrl || "#";
+
+      const editBtn = document.getElementById("detailEditBtn");
+      editBtn.onclick = () => {
+        closeModal("botDetailModal");
+        openBotFormModal(bot.id);
+      };
+
+      openModal("botDetailModal");
+    }
+
+    function openBotFormModal(botId = null) {
+      const form = document.getElementById("botForm");
+      form.reset();
+      document.getElementById("botIdInput").value = "";
+
+      if (botId) {
+        const bot = appData.bots.find(b => b.id === botId);
+        if (bot) {
+          document.getElementById("botFormTitle").textContent = "✏️ Chỉnh Sửa Nhân Vật";
+          document.getElementById("botIdInput").value = bot.id;
+          document.getElementById("botNameInput").value = bot.name;
+          document.getElementById("botTaglineInput").value = bot.tagline || "";
+          document.getElementById("botAvatarUrlInput").value = bot.avatar || "";
+          document.getElementById("botTagsInput").value = (bot.tags || []).join(", ");
+          document.getElementById("botShortDescInput").value = bot.shortDesc || "";
+          document.getElementById("botLoreInput").value = bot.lore || "";
+          document.getElementById("botLinkInput").value = bot.chatUrl || "";
+          document.getElementById("botFeaturedInput").checked = !!bot.featured;
+        }
+      } else {
+        document.getElementById("botFormTitle").textContent = "🧸 Thêm Nhân Vật Mới";
+      }
+
+      openModal("botFormModal");
+    }
+
+    function handleBotImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("botAvatarUrlInput").value = e.target.result;
+        showToast("🖼️ Đã tải ảnh nhân vật lên!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveBotForm(event) {
+      event.preventDefault();
+      const id = document.getElementById("botIdInput").value;
+      const name = document.getElementById("botNameInput").value.trim();
+      const tagline = document.getElementById("botTaglineInput").value.trim();
+      const avatar = document.getElementById("botAvatarUrlInput").value.trim() || `https://placehold.co/300x300/F5DEC9/5D4037?text=${encodeURIComponent(name)}`;
+      const rawTags = document.getElementById("botTagsInput").value.split(",").map(t => t.trim()).filter(Boolean);
+      const tags = rawTags.map(t => t.startsWith("#") ? t : `#${t}`);
+      const shortDesc = document.getElementById("botShortDescInput").value.trim();
+      const lore = document.getElementById("botLoreInput").value.trim();
+      const chatUrl = document.getElementById("botLinkInput").value.trim() || "#";
+      const featured = document.getElementById("botFeaturedInput").checked;
+
+      if (id) {
+        const idx = appData.bots.findIndex(b => b.id === id);
+        if (idx !== -1) {
+          appData.bots[idx] = { id, name, tagline, avatar, tags, shortDesc, lore, chatUrl, featured };
+          showToast("✨ Đã cập nhật thông tin nhân vật!");
+        }
+      } else {
+        const newBot = {
+          id: "bot-" + Date.now(),
+          name, tagline, avatar, tags, shortDesc, lore, chatUrl, featured
+        };
+        appData.bots.unshift(newBot);
+        showToast("🧸 Đã thêm bé nhân vật mới!");
+      }
+
+      saveAppData();
+      renderAll();
+      closeModal("botFormModal");
+    }
+
+    function askDeleteBot(botId) {
+      const bot = appData.bots.find(b => b.id === botId);
+      if (!bot) return;
+      deleteMode = "single";
+      botIdToDelete = botId;
+      document.getElementById("deleteConfirmTitle").textContent = "Tạm biệt bé bot này?";
+      document.getElementById("deleteConfirmText").textContent = `Bạn có chắc muốn xóa "${bot.name}" khỏi thư viện không?`;
+      openModal("deleteConfirmModal");
+    }
+
+    function askDeleteAllBots() {
+      if (appData.bots.length === 0) {
+        showToast("Danh sách nhân vật hiện đang trống rồi!");
+        return;
+      }
+      deleteMode = "all";
+      document.getElementById("deleteConfirmTitle").textContent = "Xóa tất cả nhân vật?";
+      document.getElementById("deleteConfirmText").textContent = `Toàn bộ ${appData.bots.length} nhân vật sẽ bị xóa sạch. Bạn chắc chắn chứ?`;
+      openModal("deleteConfirmModal");
+    }
+
+    function confirmDeleteAction() {
+      if (deleteMode === "all") {
+        appData.bots = [];
+        saveAppData();
+        renderAll();
+        closeModal("deleteConfirmModal");
+        showToast("🗑️ Đã xóa sạch toàn bộ nhân vật!");
+      } else if (deleteMode === "single" && botIdToDelete) {
+        appData.bots = appData.bots.filter(b => b.id !== botIdToDelete);
+        botIdToDelete = null;
+        saveAppData();
+        renderAll();
+        closeModal("deleteConfirmModal");
+        showToast("🗑️ Đã xóa nhân vật!");
+      }
+    }
+
+    // 6. CHẾ ĐỘ ADMIN (MẬT KHẨU: 1234) & CHỈNH SỬA VĂN BẢN TRỰC TIẾP
+    function openAdminLoginModal() {
+      document.getElementById("adminPasswordInput").value = "";
+      document.getElementById("adminLoginError").classList.add("hidden");
+      openModal("adminLoginModal");
+      setTimeout(() => document.getElementById("adminPasswordInput").focus(), 100);
+    }
+
+    function submitAdminLogin() {
+      const pwd = document.getElementById("adminPasswordInput").value;
+      if (pwd === "1234") {
+        isAdmin = true;
+        closeModal("adminLoginModal");
+        updateAdminVisibility();
+        showToast("🔓 Đã mở khóa Admin Mode!");
+        if (typeof pendingActionAfterLogin === "function") {
+          const fn = pendingActionAfterLogin;
+          pendingActionAfterLogin = null;
+          fn();
+        }
+      } else {
+        document.getElementById("adminLoginError").classList.remove("hidden");
+      }
+    }
+
+    function lockAdmin() {
+      isAdmin = false;
+      if (isInlineEditActive) {
+        toggleInlineTextEditing(false);
+      }
+      updateAdminVisibility();
+      showToast("🔒 Đã khóa Admin Mode!");
+    }
+
+    function toggleInlineTextEditing(forceState = null) {
+      isInlineEditActive = forceState !== null ? forceState : !isInlineEditActive;
+      const btn = document.getElementById("toggleInlineEditBtn");
+
+      document.querySelectorAll(".editable-field").forEach(el => {
+        el.contentEditable = isInlineEditActive ? "true" : "false";
+        if (isInlineEditActive) {
+          el.classList.add("outline-2", "outline-dashed", "outline-pink-400", "bg-yellow-50/80", "rounded", "px-1");
+        } else {
+          el.classList.remove("outline-2", "outline-dashed", "outline-pink-400", "bg-yellow-50/80", "rounded", "px-1");
+        }
+      });
+
+      if (btn) {
+        btn.textContent = isInlineEditActive ? "✍️ Sửa văn bản: BẬT" : "✍️ Sửa văn bản: TẮT";
+        btn.classList.toggle("bg-pink-200", isInlineEditActive);
+        btn.classList.toggle("bg-white", !isInlineEditActive);
+      }
+
+      if (isInlineEditActive) {
+        showToast("✍️ Bấm vào bất kỳ dòng chữ nào trên trang để sửa trực tiếp!");
+      }
+    }
+
+    // Tự động lưu khi người dùng gõ sửa trực tiếp văn bản trên trang
+    document.addEventListener("input", (e) => {
+      if (!isInlineEditActive) return;
+      const target = e.target.closest(".editable-field");
+      if (target) {
+        const key = target.getAttribute("data-key");
+        if (key) {
+          appData[key] = target.innerText;
+          saveAppData();
+        }
+      }
+    });
+
+    function updateAdminVisibility() {
+      document.getElementById("adminLockedBox").classList.toggle("hidden", isAdmin);
+      document.getElementById("adminUnlockedBar").classList.toggle("hidden", !isAdmin);
+      document.querySelectorAll(".admin-only").forEach(el => {
+        el.classList.toggle("hidden", !isAdmin);
+      });
+    }
+
+    function openSiteSettingsModal() {
+      document.getElementById("editSiteTitle").value = appData.siteTitle;
+      document.getElementById("editHostName").value = appData.hostName;
+      document.getElementById("editHostAvatar").value = appData.hostAvatar || "";
+      document.getElementById("editWelcomeIntro").value = appData.welcomeIntro;
+      openModal("siteSettingsModal");
+    }
+
+    function saveSiteSettings() {
+      appData.siteTitle = document.getElementById("editSiteTitle").value.trim() || "Cục Bột Biết Suy Tư";
+      appData.hostName = document.getElementById("editHostName").value.trim() || "Cục Bột Biết Suy Tư";
+      appData.hostAvatar = document.getElementById("editHostAvatar").value.trim();
+      appData.welcomeIntro = document.getElementById("editWelcomeIntro").value;
+      saveAppData();
+      renderAll();
+      closeModal("siteSettingsModal");
+      showToast("✨ Đã lưu thông tin trang!");
+    }
+
+    function openAddUpdateModal() {
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2, '0');
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const yyyy = today.getFullYear();
+      document.getElementById("newUpdateDate").value = `${dd}.${mm}.${yyyy}`;
+      document.getElementById("newUpdateText").value = "";
+      openModal("addUpdateModal");
+    }
+
+    function saveNewUpdate() {
+      const date = document.getElementById("newUpdateDate").value.trim();
+      const text = document.getElementById("newUpdateText").value.trim();
+      if (!text) return;
+      appData.updates.unshift({ date: date || "New", text });
+      saveAppData();
+      renderUpdates();
+      closeModal("addUpdateModal");
+      showToast("💌 Đã đăng dòng Update mới!");
+    }
+
+    function deleteUpdate(idx) {
+      appData.updates.splice(idx, 1);
+      saveAppData();
+      renderUpdates();
+    }
+
+    // SAO LƯU & KHÔI PHỤC DỮ LIỆU JSON
+    function exportDataJson() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", "cuc-bot-biet-suy-tu-backup.json");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("⬇ Đã tải file sao lưu JSON!");
+    }
+
+    function importDataJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.bots)) {
+            appData = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...parsed };
+            saveAppData();
+            renderAll();
+            showToast("⬆ Đã khôi phục dữ liệu thành công!");
+          } else {
+            showToast("⚠️ File JSON không đúng định dạng!");
+          }
+        } catch (err) {
+          showToast("⚠️ Không thể đọc file JSON này!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // TIỆN ÍCH CHUNG
+    function copyPortalLink() {
+      const tempInput = document.createElement("input");
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      const btnText = document.getElementById("copyLinkBtnText");
+      btnText.textContent = "Đã Copy Link! ♥";
+      showToast("🔗 Đã sao chép đường dẫn trang!");
+      setTimeout(() => { btnText.textContent = "Copy Link Badge"; }, 2500);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Khởi chạy ban đầu
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      initPlaylist();
+    });
+  </script>
+</body>
+</html>
